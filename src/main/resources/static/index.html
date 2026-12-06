@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./console.css?v=3">
+  <title>Fleet Console</title>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to console</a>
+
+  <main id="workspace" class="workspace">
+    <div class="service-tools">
+      <span id="health" class="health" role="status"><i></i><span>Checking service</span></span>
+      <a class="wire-link" href="#wire-log" id="wire-link"><i data-icon="terminal"></i><span>API wire log</span></a>
+    </div>
+    <section class="command" aria-label="Fleet commands">
+      <h1>Fleet console</h1>
+      <form id="lookup" class="lookup" role="search" aria-label="Exact VIN lookup">
+        <i data-icon="search"></i>
+        <input id="lookup-vin" name="vin" aria-label="Look up an exact VIN" placeholder="Look up an exact VIN" required autocomplete="off" spellcheck="false">
+        <button>Lookup <i data-icon="enter"></i></button>
+      </form>
+      <button class="primary" id="new-vehicle"><i data-icon="plus"></i>Register vehicle</button>
+    </section>
+    <div id="lookup-result" class="feedback" role="status" hidden></div>
+
+    <section class="telemetry" aria-label="Fleet telemetry">
+      <div class="metric"><span class="metric-icon"><i data-icon="fleet"></i></span><div><span class="metric-label">Registered vehicles</span><strong id="metric-count">—</strong></div></div>
+      <div class="metric"><span class="metric-icon"><i data-icon="valuation"></i></span><div><span class="metric-label">Fleet valuation</span><strong id="metric-value">—</strong></div></div>
+      <div class="metric"><span class="metric-icon"><i data-icon="gauge"></i></span><div><span class="metric-label">Average horsepower</span><strong><span id="metric-power">—</span> <small>HP</small></strong></div></div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel roster">
+        <div class="panel-heading"><h2><i data-icon="list"></i>Fleet roster</h2><span id="roster-count" class="count">—</span></div>
+        <div class="roster-content">
+          <label class="filter"><i data-icon="filter"></i><input id="filter" type="search" placeholder="Filter roster" aria-label="Filter roster by name or VIN" autocomplete="off"></label>
+          <div id="roster-status" class="roster-status" role="status">Loading fleet…</div>
+          <div id="roster-label" class="overline" hidden>Sample previews</div>
+          <ul id="roster-list" class="roster-list" aria-label="Vehicles"></ul>
+          <button id="seed" class="seed" hidden><i data-icon="layers"></i><span>Seed sample fleet</span></button>
+          <button id="retry-fleet" class="secondary" hidden><i data-icon="refresh"></i>Reload fleet</button>
+        </div>
+      </aside>
+
+      <div class="studio-column">
+        <section class="panel studio" aria-labelledby="studio-heading">
+          <div class="panel-heading"><h2 id="studio-heading"><i data-icon="cube"></i>Virtual garage</h2>
+            <button id="cutaway" class="cutaway" type="button" aria-pressed="false"><span class="switch-track"></span>Cabin cutaway</button>
+          </div>
+          <div class="stage">
+            <div id="scene" aria-label="Interactive 3D vehicle model"></div>
+            <div class="scene-name"><div class="kicker"><b></b><span id="view-source">Studio preview</span></div><p id="scene-make">Porsche</p><h3 id="scene-model">911 GT3 RS</h3></div>
+            <div id="scene-message" class="scene-message" role="status">Loading 3D garage…</div>
+            <div class="stage-footer"><span><i data-icon="orbit"></i>Drag to orbit</span><span><i data-icon="zoom"></i>Scroll to zoom</span></div>
+          </div>
+          <div id="view-presets" class="views" role="group" aria-label="Camera view">
+            <button data-view="exterior" aria-pressed="true"><i data-icon="cube"></i>3/4 exterior</button>
+            <button data-view="side" aria-pressed="false"><i data-icon="car"></i>Side profile</button>
+            <button data-view="cockpit" aria-pressed="false"><i data-icon="wheel"></i>Cockpit interior</button>
+            <button data-view="top" aria-pressed="false"><i data-icon="chassis"></i>Top / chassis</button>
+          </div>
+          <div class="appearance">
+            <div class="paint-picker" role="group" aria-label="Paint finish"><span>Paint finish</span><div id="swatches"></div></div>
+          </div>
+        </section>
+        <section class="panel record" aria-labelledby="record-heading">
+          <div class="panel-heading"><h2 id="record-heading"><i data-icon="spec"></i>Vehicle record</h2>
+            <div class="record-actions"><button id="register-preview" class="text-button"><i data-icon="plus"></i>Register preview</button><button id="edit" class="text-button" hidden><i data-icon="edit"></i>Edit</button><button id="delete" class="text-button" hidden><i data-icon="trash"></i>Delete</button></div>
+          </div>
+          <div id="specifications" class="record-content"></div>
+        </section>
+      </div>
+    </div>
+
+    <details id="wire-log" class="panel wire-log">
+      <summary><span><i data-icon="terminal"></i>Live API wire log</span><span class="wire-summary"><span id="log-count" class="count">0</span><i data-icon="chevron"></i></span></summary>
+      <div id="log-list" class="log-list"></div>
+    </details>
+  </main>
+
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+    <form id="vehicle-form" novalidate>
+      <div class="drawer-heading"><h2 id="drawer-title">Register vehicle</h2><button type="button" class="icon-button" id="close-drawer" aria-label="Close vehicle form"><i data-icon="x"></i></button></div>
+      <div class="drawer-content">
+        <div id="quick-presets"><h3>Quick presets</h3><div class="preset-buttons" id="preset-buttons"></div></div>
+        <div id="form-errors" class="feedback" role="alert" hidden></div>
+        <div id="form-fields" class="form-grid"></div>
+      </div>
+      <div class="drawer-footer"><button type="button" class="secondary" id="cancel-form">Cancel</button><button class="primary" id="submit-form">Register vehicle</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-delete" class="confirm" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete vehicle?</h2><p id="delete-description"></p><div class="feedback" id="delete-error" role="alert" hidden></div>
+    <div class="confirm-actions"><button class="secondary" id="cancel-delete" autofocus>Cancel</button><button class="primary" id="do-delete"><i data-icon="trash"></i>Delete vehicle</button></div>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <script type="module" src="./js/console.js?v=3"></script>
+</body>
+</html>
