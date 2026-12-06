@@ -17,6 +17,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Thin HTTP boundary for /vehicle CRUD routes.
+ * Add query parameters (e.g. filtering/pagination) or new endpoints (e.g. PATCH, stats) here,
+ * keeping business rules in VehicleService and SQL in VehicleRepository.
+ */
 @RestController
 @RequestMapping("/vehicle")
 public class VehicleController {
@@ -32,6 +37,7 @@ public class VehicleController {
         return service.getAllVehicles();
     }
 
+    /** Returns 201 Created with a Location header pointing to the canonical uppercase VIN. */
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<VehicleResponse> create(@Valid @RequestBody VehicleRequest request) {
         VehicleResponse created = service.createVehicle(request);
@@ -48,6 +54,7 @@ public class VehicleController {
         return service.updateVehicle(vin, request);
     }
 
+    /** Returns 204 No Content with an empty body on successful deletion. */
     @DeleteMapping("/{vin}")
     public ResponseEntity<Void> delete(@PathVariable String vin) {
         service.deleteVehicle(vin);

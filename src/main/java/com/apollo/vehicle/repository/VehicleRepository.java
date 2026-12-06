@@ -11,7 +11,8 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 /**
- * Explicit SQL persistence layer backed by JdbcTemplate and parameterized queries.
+ * Explicit SQL persistence layer backed by JdbcTemplate and parameterized queries ('?' placeholders
+ * prevent SQL injection). When adding a new column, update BASE_SELECT, insert, updateByVin, and mapRow.
  */
 @Repository
 public class VehicleRepository {

@@ -1,3 +1,8 @@
+// Fleet Console controller:
+// 1. API client & wire logger (api, logExchange, checkHealth)
+// 2. Telemetry, roster & record rendering (renderMetrics, renderRoster, selectVehicle, renderRecord)
+// 3. Exact VIN lookup & sample seeding (lookup, seed)
+// 4. Register/Edit/Delete dialogs & 3D garage bindings (openForm, serializeForm, save, removeVehicle, startGarage)
 import { icon } from './icons.js?v=3';
 import { samples, paints, bodyStyle } from './presets.js?v=3';
 

@@ -17,6 +17,10 @@ import tools.jackson.databind.cfg.CoercionInputShape;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.type.LogicalType;
 
+/**
+ * Hardens JSON deserialization for VehicleRequest so type errors inside a valid JSON object map to 422
+ * while broken syntax, trailing tokens, or non-object roots map to 400.
+ */
 @Configuration
 public class VehicleJsonConfiguration {
 

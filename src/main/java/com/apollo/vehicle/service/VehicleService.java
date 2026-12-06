@@ -70,6 +70,7 @@ public class VehicleService {
         Vehicle existing = repository.findByVin(lookupVin)
                 .orElseThrow(() -> new VehicleNotFoundException(lookupVin));
 
+        // Preserve the system-assigned UUID even when a PUT request corrects/renames the VIN.
         String updatedVin = normalizeVin(request.vin());
         Vehicle updated = new Vehicle(
                 existing.id(),
@@ -103,10 +104,12 @@ public class VehicleService {
         }
     }
 
+    /** Canonicalizes VINs to trimmed uppercase so Java-side lookups match DB values consistently. */
     public static String normalizeVin(String vin) {
         return vin == null ? "" : vin.trim().toUpperCase(Locale.ROOT);
     }
 
+    /** Normalizes prices to 2 decimal places using banker/financial HALF_UP rounding. */
     public static BigDecimal normalizePrice(BigDecimal price) {
         return price.setScale(2, RoundingMode.HALF_UP);
     }

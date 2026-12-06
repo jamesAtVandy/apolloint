@@ -22,7 +22,12 @@ import tools.jackson.core.exc.InputCoercionException;
 import tools.jackson.databind.exc.MismatchedInputException;
 
 /**
- * Centralizes HTTP error mapping to enforce the 400 (unparseable JSON) vs 422 (validation/attribute failure) contract.
+ * Centralizes HTTP error mapping across the API:
+ * - 400 Bad Request: unreadable JSON syntax, empty/non-object body, or wrong Content-Type
+ * - 422 Unprocessable Entity: valid JSON object with missing, malformed, or invalid attribute values
+ * - 404 Not Found: unknown VIN or unmapped route
+ * - 405 Method Not Allowed / 406 Not Acceptable: unsupported HTTP method or Accept header
+ * - 409 Conflict: duplicate VIN (case-insensitive) on create or rename
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
